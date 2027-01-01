@@ -88,7 +88,6 @@ def build_store(uploaded):
         model="models/gemini-embedding-001",
         google_api_key=os.getenv("GOOGLE_API_KEY"),
     )
-    # A unique collection per book, so answers never mix two PDFs
     return Chroma.from_documents(chunks, embeddings, collection_name=uuid.uuid4().hex)
 
 
@@ -112,8 +111,6 @@ def show_sources(sources):
             st.markdown(f"**Page {page}**")
             st.text(text[:400] + ("..." if len(text) > 400 else ""))
 
-
-# ---------- Sidebar: choose a book ----------
 with st.sidebar:
     st.header("🔖 Marginalia")
     uploaded = st.file_uploader("Your book (PDF)", type="pdf")
@@ -135,8 +132,6 @@ with st.sidebar:
         if st.button("Clear chat", use_container_width=True):
             state.messages = []
 
-
-# ---------- Main: conversation ----------
 st.title("Ask your book anything" if state.store else "Open a book to begin")
 
 question = None
